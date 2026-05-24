@@ -1,0 +1,67 @@
+type Author {
+    id: ID!
+    name: String!
+    email: String!
+    bio: String
+    website: String
+    posts: [Post]
+}
+
+type Post {
+    id: ID!
+    title: String!
+    content: String!
+    authorId: ID!
+    status: PostStatus!
+}
+
+enum PostStatus {
+    DRAFT
+    PUBLISHED
+    ARCHIVED
+}
+
+input CreateAuthorInput {
+    name: String!
+    email: String!
+    bio: String
+    website: String
+}
+
+input UpdateAuthorInput {
+    name: String
+    email: String
+    bio: String
+    website: String
+}
+
+
+input  CreatePostInput {
+    title: String!
+    content: String!
+    authorId: ID!
+}
+
+input UpdatePostInput {
+    title: String
+    content: String
+    authorId: ID
+    status: PostStatus
+}
+
+type Query {
+    getAllAuthors: [Author]
+    getAuthorById(id: ID!): Author
+    getAllPosts: [Post]
+    getPostById(id: ID!): Post
+    getPostsByStatus(status: PostStatus!): [Post]
+}
+
+type Mutation {
+    createAuthor(input: CreateAuthorInput!): Author
+    updateAuthor(id: ID!, input: UpdateAuthorInput!): Author
+    deleteAuthor(id: ID!): Boolean!
+    createPost(input: CreatePostInput!): Post
+    updatePost(id: ID!, input: UpdatePostInput!): Post
+    deletePost(id: ID!): Boolean!
+}
